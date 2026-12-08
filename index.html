@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Birthday Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(135deg, #fff1f5, #f4e9ff);
+      color: #38263b;
+      font-family: system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100%, 380px);
+      padding: 32px;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 16px 48px #54284a1c;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      text-align: center;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: #725d73;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin: 16px 0 6px;
+      font-weight: 600;
+    }
+
+    input,
+    button {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #dfd1e1;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    input:focus {
+      border-color: #b45191;
+      outline: 3px solid #b4519126;
+    }
+
+    button {
+      margin-top: 22px;
+      border: 0;
+      background: #b45191;
+      color: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    button:hover {
+      background: #963d77;
+    }
+
+    #error {
+      min-height: 1.5em;
+      margin: 12px 0 0;
+      color: #a22645;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Welcome!</h1>
+    <p>Log in to see your birthday surprise.</p>
+    <form id="login-form">
+      <label for="username">Username</label>
+      <input id="username" name="username" autocomplete="username" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+      <button type="submit">Log in</button>
+      <p id="error" role="alert" aria-live="polite"></p>
+    </form>
+  </main>
+
+  <script>
+    const form = document.querySelector("#login-form");
+    const passwordInput = document.querySelector("#password");
+    const error = document.querySelector("#error");
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      if (passwordInput.value === "divi2912") {
+        error.textContent = "";
+        window.alert("Happy birthday, Diviya akka!! 🎂🎉");
+        return;
+      }
+
+      error.textContent = "That password is not correct. Please try again.";
+      passwordInput.focus();
+    });
+  </script>
+</body>
+</html>
